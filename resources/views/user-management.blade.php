@@ -1,81 +1,79 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>User Management</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            text-align: center;
-        }
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            User Management
+        </h2>
+    </x-slot>
 
-        h1 {
-            margin-top: 40px;
-            color: #2c3e50;
-        }
+    <div class="p-6">
 
-        p {
-            color: #555;
-        }
+        <!-- Tombol Tambah -->
+        <a href="{{ route('user-management.create') }}" 
+           class="bg-blue-500 text-white px-4 py-2 rounded">
+            Tambah User
+        </a>
 
-        .table-box {
-            display: inline-block;
-            margin-top: 20px;
-        }
+        <!-- Tabel -->
+        <div class="mt-4">
+            <table class="min-w-full bg-white border">
+                <thead>
+                    <tr>
+                        <th class="py-2 px-4 border">No</th>
+                        <th class="py-2 px-4 border">Nama</th>
+                        <th class="py-2 px-4 border">Email</th>
+                        <th class="py-2 px-4 border">Kelas</th>
+                        <th class="py-2 px-4 border">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($users as $index => $user)
+                        <tr>
+                            <td class="border px-4 py-2">
+                                {{ $index + 1 }}
+                            </td>
 
-        table {
-            border-collapse: collapse;
-            background-color: white;
-            box-shadow: 0 4px 10px rgba(238, 8, 154, 0.1);
-            border-radius: 8px;
-            overflow: hidden;
-        }
+                            <td class="border px-4 py-2">
+                                {{ $user->name }}
+                            </td>
 
-        th {
-            background-color: #c6f01b;
-            color: white;
-            padding: 12px 20px;
-        }
+                            <td class="border px-4 py-2">
+                                {{ $user->email }}
+                            </td>
 
-        td {
-            padding: 10px 20px;
-            border-bottom: 1px solid #f60c0ce6;
-        }
+                            <td class="border px-4 py-2">
+                                {{ $user->kelas->nama_kelas ?? '-' }}
+                            </td>
 
-        tr:nth-child(even) {
-            background-color: #0a82eb;
-        }
+                            <td class="border px-4 py-2">
+                                <!-- Edit -->
+                                <a href="{{ route('user-management.edit', $user->id) }}" 
+                                   class="bg-yellow-400 px-2 py-1 rounded">
+                                    Edit
+                                </a>
 
-        tr:hover {
-            background-color: #1b81ed;
-            transition: 0.3s;
-        }
-    </style>
-</head>
-<body>
+                                <!-- Delete -->
+                                <form action="{{ route('user-management.destroy', $user->id) }}" 
+                                      method="POST" 
+                                      class="inline">
+                                    @csrf
+                                    @method('DELETE')
 
-    <h1>User Management</h1>
-    <p>Ini adalah halaman user management</p>
+                                    <button onclick="return confirm('Yakin hapus?')" 
+                                            class="bg-red-500 text-white px-2 py-1 rounded">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
 
-    <div class="table-box">
-        <table>
-            <tr>
-                <th>Nama</th>
-                <th>NPM</th>
-                <th>Jurusan</th>
-                <th>Prodi</th>
-            </tr>
+            <!-- Pagination -->
+            <div class="mt-4">
+                {{ $users->links() }}
+            </div>
+        </div>
 
-            @foreach($users as $user)
-            <tr>
-                <td>{{ $user['nama'] }}</td>
-                <td>{{ $user['npm'] }}</td>
-                <td>{{ $user['jurusan'] }}</td>
-                <td>{{ $user['prodi'] }}</td>
-            </tr>
-            @endforeach
-        </table>
     </div>
-
-</body>
-</html>
+</x-app-layout>
